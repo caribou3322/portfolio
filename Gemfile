@@ -57,3 +57,9 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "devise"
+
+gem "json", "< 3"
+
+gem "rspec-rails", group: [:development, :test]

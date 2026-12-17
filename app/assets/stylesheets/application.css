@@ -13,3 +13,33 @@
  *= require_tree .
  *= require_self
  */
+
+
+/* Devise 新規登録フォーム */
+body {
+  font-family: sans-serif;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  padding: 10px;
+  margin: 8px 0 20px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #222;
+  box-sizing: border-box;
+}
+
+input[type="submit"] {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}

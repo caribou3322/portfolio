@@ -1,0 +1,69 @@
+erDiagram
+  USERS ||--o{ TRIPS : owns
+  USERS o|--o{ TRIP_MEMBERS : optionally_links
+  TRIPS ||--o{ TRIP_MEMBERS : has
+  TRIPS ||--o{ EXPENSES : contains
+  TRIP_MEMBERS ||--o{ EXPENSES : pays
+  EXPENSES ||--o{ EXPENSE_DRIVERS : excludes
+  TRIP_MEMBERS ||--o{ EXPENSE_DRIVERS : is_excluded_driver
+  TRIPS ||--o{ ACTIVITY_LOGS : records
+  TRIP_MEMBERS ||--o{ ACTIVITY_LOGS : performs
+
+  USERS {
+    bigint id PK
+    string email UK
+    string encrypted_password
+    string name
+    string reset_password_token UK
+    datetime reset_password_sent_at
+    datetime remember_created_at
+    datetime created_at
+    datetime updated_at
+  }
+  TRIPS {
+    bigint id PK
+    bigint owner_id FK
+    string title
+    string invite_token UK
+    date start_date
+    date end_date
+    datetime created_at
+    datetime updated_at
+  }
+  TRIP_MEMBERS {
+    bigint id PK
+    bigint trip_id FK
+    bigint user_id FK "nullable for guests"
+    string nickname
+    string session_token_digest UK "nullable for registered users"
+    datetime created_at
+    datetime updated_at
+  }
+  EXPENSES {
+    bigint id PK
+    bigint trip_id FK
+    bigint payer_trip_member_id FK
+    string title
+    integer amount "JPY; >= 1"
+    boolean exclude_drivers
+    datetime created_at
+    datetime updated_at
+  }
+  EXPENSE_DRIVERS {
+    bigint id PK
+    bigint expense_id FK
+    bigint trip_member_id FK
+    datetime created_at
+    datetime updated_at
+  }
+  ACTIVITY_LOGS {
+    bigint id PK
+    bigint trip_id FK
+    bigint actor_trip_member_id FK
+    string action_type
+    string target_type
+    bigint target_id
+    string target_title
+    jsonb change_details
+    datetime created_at
+  }

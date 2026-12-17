@@ -18,9 +18,24 @@
     <%= javascript_importmap_tags %>
   </head>
 
+
   <body>
+    <% if user_signed_in? %>
+      <header class="flex justify-end p-4">
+        <span class="mr-4">
+          <%= current_user.name %> さん
+        </span>
+
+        <%= button_to "ログアウト",
+                      destroy_user_session_path,
+                      method: :delete,
+                      class: "rounded bg-gray-700 px-4 py-2 text-white" %>
+      </header>
+    <% end %>
+
     <main class="container mx-auto mt-28 px-5 flex">
       <%= yield %>
     </main>
   </body>
+
 </html>
