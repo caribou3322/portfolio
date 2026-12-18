@@ -1,0 +1,68 @@
+
+<div class="w-full max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold mb-6">旅行への招待</h1>
+
+  <div class="rounded-xl border border-gray-200 p-6 shadow-sm">
+    <h2 class="text-xl font-bold mb-2">
+      <%= @trip.title %>
+    </h2>
+
+    <p class="text-gray-600 mb-6">
+      このURLを参加者に共有してください。
+    </p>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-2">
+        招待URL
+      </label>
+
+      <input
+        id="invite-url"
+        type="text"
+        value="<%= @invite_url %>"
+        readonly
+        class="w-full rounded-lg border border-gray-300 p-3 bg-gray-50"
+      >
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <button
+        type="button"
+        onclick="navigator.clipboard.writeText(document.querySelector('#invite-url').value)"
+        class="rounded-lg bg-blue-600 px-5 py-3 text-white font-bold">
+        URLをコピー
+      </button>
+
+      <a
+        href="https://line.me/R/msg/text/?<%= ERB::Util.url_encode("旅行に参加してください！ #{@invite_url}") %>"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg bg-green-600 px-5 py-3 text-white font-bold">
+        LINEで共有
+      </a>
+    </div>
+
+    <div class="mt-6">
+      <%= link_to "旅行一覧に戻る",
+                  trips_path,
+                  class: "text-blue-600 underline" %>
+    </div>
+  </div>
+</div>
+<div class="mt-8 border-t border-gray-200 pt-6">
+  <h2 class="text-xl font-bold mb-4">参加者一覧</h2>
+
+  <% if @trip_members.any? %>
+    <ul class="space-y-3">
+      <% @trip_members.each do |member| %>
+        <li class="rounded-lg bg-gray-50 p-3">
+          <%= member.nickname %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-gray-500">
+      まだ参加者はいません。
+    </p>
+  <% end %>
+</div>

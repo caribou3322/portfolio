@@ -4,8 +4,19 @@ Rails.application.routes.draw do
   devise_for :users
 
   # 旅行機能
-  resources :trips, only: [:index, :new, :create, :edit, :update, :destroy]
+  resources :trips, only: [:index, :new, :create, :edit, :update, :destroy] do
+    member do
+      get :invite
+    end
+  end
 
+  # ゲスト参加機能
+  get "join/:invite_token", to: "trip_members#new", as: :join_trip
+  post "join/:invite_token", to: "trip_members#create"
+
+  # ゲスト専用画面
+  get "guest/trips/:id", to: "trip_members#show", as: :guest_trip
+  
   # トップページ
   root "trips#index"
 

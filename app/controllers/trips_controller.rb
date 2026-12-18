@@ -1,7 +1,7 @@
 
 class TripsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_trip, only: [:edit, :update, :destroy]
+  before_action :set_trip, only: [:edit, :update, :destroy, :invite]
 
   def index
     @trips = current_user.owned_trips.order(created_at: :desc)
@@ -38,6 +38,11 @@ class TripsController < ApplicationController
     else
       redirect_to trips_path, alert: "旅行を削除できませんでした。"
     end
+  end
+
+  def invite
+    @invite_url = join_trip_url(invite_token: @trip.invite_token)
+    @trip_members = @trip.trip_members.order(created_at: :asc)
   end
 
   private

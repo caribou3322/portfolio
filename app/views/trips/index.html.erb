@@ -50,6 +50,11 @@
                               }
                             },
                             class: "rounded bg-red-600 px-4 py-2 text-white" %>
+              <%= button_to "招待する",
+              invite_trip_path(trip),
+              method: :get,
+              form: { class: "inline-block" },
+              class: "bg-green-600 text-white px-4 py-2 rounded-lg font-bold" %>
             </div>
           </div>
         <% end %>
