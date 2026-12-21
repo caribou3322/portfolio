@@ -60,6 +60,6 @@ end
 
 gem "devise"
 
-gem "json", "< 3"
+gem "json", "< 4"
 
 gem "rspec-rails", group: [:development, :test]
