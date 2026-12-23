@@ -1,5 +1,8 @@
 
 Rails.application.routes.draw do
+  post "guest_login",
+     to: "guest_sessions#create",
+     as: :guest_login
   get "settlements/show"
   # ユーザー認証
   devise_for :users
