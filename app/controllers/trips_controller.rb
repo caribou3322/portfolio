@@ -11,15 +11,27 @@ class TripsController < ApplicationController
     @trip = current_user.owned_trips.build
   end
 
+  
   def create
     @trip = current_user.owned_trips.build(trip_params)
 
-    if @trip.save
+    begin
+      ActiveRecord::Base.transaction do
+        @trip.save!
+
+        @trip.trip_members.create!(
+          user: current_user,
+          nickname: current_user.name
+        )
+      end
+
       redirect_to trips_path, notice: "旅行を作成しました！"
-    else
+
+    rescue ActiveRecord::RecordInvalid
       render :new, status: :unprocessable_entity
     end
   end
+
 
   def edit
   end

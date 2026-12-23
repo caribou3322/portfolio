@@ -12,6 +12,8 @@ Rails.application.routes.draw do
 
     resources :expenses, only: [:index, :new, :create, :edit, :update, :destroy]
 
+    resources :activity_logs, only: [:index]
+
     resource :settlement, only: [:show]
   end
 

@@ -119,5 +119,17 @@ RSpec.describe SettlementService do
         described_class.new(trip).call
       }.to raise_error(ArgumentError, /割り勘対象者がいません/)
     end
+    it "送金回数を正しく計算する" do
+      Expense.create!(
+        trip: trip,
+        payer_trip_member: member_a,
+        title: "昼食代",
+        amount: 3000
+      )
+
+      result = described_class.new(trip).call
+
+      expect(result[:transfers].size).to eq(2)
+    end
   end
 end
