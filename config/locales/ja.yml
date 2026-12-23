@@ -1,0 +1,63 @@
+
+ja:
+  hello: "こんにちは"
+
+  date:
+    formats:
+      default: "%Y年%m月%d日"
+      short: "%m月%d日"
+
+  time:
+    formats:
+      default: "%Y年%m月%d日 %H時%M分"
+
+  errors:
+    format: "%{attribute}%{message}"
+
+  activerecord:
+    models:
+      user: "ユーザー"
+      trip: "旅行"
+      trip_member: "旅行参加者"
+      expense: "支出"
+      activity_log: "操作履歴"
+
+    attributes:
+      user:
+        name: "ユーザー名"
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード確認"
+      trip:
+        title: "旅行名"
+        start_date: "開始日"
+        end_date: "終了日"
+      trip_member:
+        nickname: "ニックネーム"
+      expense:
+        title: "支出名"
+        amount: "金額"
+        memo: "メモ"
+
+    errors:
+      messages:
+        record_invalid: "入力内容に誤りがあります"
+        blank: "を入力してください"
+        taken: "はすでに使用されています"
+        too_short: "は%{count}文字以上で入力してください"
+        too_long: "は%{count}文字以内で入力してください"
+        invalid: "は正しい形式で入力してください"
+        greater_than: "は%{count}より大きい値にしてください"
+        greater_than_or_equal_to: "は%{count}以上にしてください"
+        less_than: "は%{count}より小さい値にしてください"
+        less_than_or_equal_to: "は%{count}以下にしてください"
+        not_a_number: "は数値で入力してください"
+        not_an_integer: "は整数で入力してください"
+        confirmation: "が一致しません"
+        accepted: "を承認してください"
+
+  helpers:
+    submit:
+      create: "登録する"
+      update: "更新する"
+      submit: "保存する"

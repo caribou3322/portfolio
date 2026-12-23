@@ -1,25 +1,48 @@
-<h2>Change your password</h2>
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-  <%= f.hidden_field :reset_password_token %>
+<div class="w-full max-w-md mx-auto px-4 py-10">
 
-  <div class="field">
-    <p><%= f.label :password, "New password" %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password" %></p>
+  <h2 class="text-2xl font-bold text-center mb-8">
+    パスワードの再設定
+  </h2>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%= f.hidden_field :reset_password_token %>
+
+    <div class="mb-5">
+      <%= f.label :password, "新しいパスワード",
+                  class: "block font-bold mb-2" %>
+
+      <% if @minimum_password_length %>
+        <p class="text-sm text-gray-500 mb-2">
+          <%= @minimum_password_length %>文字以上で入力してください
+        </p>
+      <% end %>
+
+      <%= f.password_field :password,
+                           autofocus: true,
+                           autocomplete: "new-password",
+                           class: "w-full rounded-lg border border-gray-300 px-4 py-3" %>
+    </div>
+
+    <div class="mb-6">
+      <%= f.label :password_confirmation, "新しいパスワード（確認）",
+                  class: "block font-bold mb-2" %>
+
+      <%= f.password_field :password_confirmation,
+                           autocomplete: "new-password",
+                           class: "w-full rounded-lg border border-gray-300 px-4 py-3" %>
+    </div>
+
+    <%= f.submit "パスワードを変更する",
+                 class: "w-full rounded-lg bg-blue-600 px-4 py-3 font-bold text-white hover:bg-blue-700 cursor-pointer" %>
+
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= render "devise/shared/links" %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation, "Confirm new password" %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Change my password" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
