@@ -1,0 +1,64 @@
+
+<div class="w-full max-w-3xl mx-auto px-4 py-6">
+
+  <div class="mb-6">
+    <%= link_to "← 旅行一覧へ戻る",
+                trips_path,
+                class: "inline-block rounded-lg bg-gray-200 px-4 py-2 font-bold text-gray-700" %>
+  </div>
+
+  <h1 class="text-2xl font-bold mb-6">精算結果</h1>
+
+  <% if flash[:alert].present? %>
+    <div class="mb-6 rounded-lg bg-red-100 p-4 text-red-700">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <section class="mb-8">
+    <h2 class="text-lg font-bold mb-4">参加者ごとの収支</h2>
+
+    <% @balances.each do |member_id, balance| %>
+      <div class="flex justify-between items-center border-b py-3">
+        <span class="font-medium">
+          <%= @members_by_id[member_id]&.nickname %>
+        </span>
+
+        <% if balance > 0 %>
+          <span class="font-bold text-green-600">
+            受け取る <%= number_to_currency(balance, unit: "¥", precision: 0) %>
+          </span>
+        <% elsif balance < 0 %>
+          <span class="font-bold text-red-600">
+            支払う <%= number_to_currency(balance.abs, unit: "¥", precision: 0) %>
+          </span>
+        <% else %>
+          <span class="font-bold text-gray-500">精算済み</span>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <section>
+    <h2 class="text-lg font-bold mb-4">送金方法</h2>
+
+    <% if @transfers.empty? %>
+      <p class="text-gray-500">送金はありません。</p>
+    <% else %>
+      <% @transfers.each do |transfer| %>
+        <div class="mb-3 rounded-xl border p-4">
+          <p class="font-bold">
+            <%= transfer[:from].nickname %>
+            <span class="mx-2">→</span>
+            <%= transfer[:to].nickname %>
+          </p>
+
+          <p class="mt-2 text-xl font-bold text-blue-600">
+            <%= number_to_currency(transfer[:amount], unit: "¥", precision: 0) %>
+          </p>
+        </div>
+      <% end %>
+    <% end %>
+  </section>
+
+</div>

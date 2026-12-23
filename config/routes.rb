@@ -1,5 +1,6 @@
 
 Rails.application.routes.draw do
+  get "settlements/show"
   # ユーザー認証
   devise_for :users
 
@@ -8,6 +9,10 @@ Rails.application.routes.draw do
     member do
       get :invite
     end
+
+    resources :expenses, only: [:index, :new, :create, :edit, :update, :destroy]
+
+    resource :settlement, only: [:show]
   end
 
   # ゲスト参加機能
@@ -16,7 +21,7 @@ Rails.application.routes.draw do
 
   # ゲスト専用画面
   get "guest/trips/:id", to: "trip_members#show", as: :guest_trip
-  
+
   # トップページ
   root "trips#index"
 

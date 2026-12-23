@@ -55,6 +55,10 @@
               method: :get,
               form: { class: "inline-block" },
               class: "bg-green-600 text-white px-4 py-2 rounded-lg font-bold" %>
+                
+              <%= link_to "支出一覧",
+               trip_expenses_path(trip),
+               class: "rounded-lg bg-blue-600 px-4 py-2 text-white font-bold" %>
             </div>
           </div>
         <% end %>

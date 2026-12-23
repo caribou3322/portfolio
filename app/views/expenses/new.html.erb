@@ -1,0 +1,76 @@
+<div class="w-full max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold mb-6">支出を登録</h1>
+
+  <div class="rounded-xl border border-gray-200 p-6 shadow-sm">
+    <%= form_with model: [@trip, @expense] do |f| %>
+
+      <% if @expense.errors.any? %>
+        <div class="mb-6 rounded-lg bg-red-50 p-4 text-red-700">
+          <h2 class="font-bold mb-2">入力内容を確認してください</h2>
+          <ul class="list-disc pl-5">
+            <% @expense.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-5">
+        <%= f.label :title, "支出名", class: "block font-medium mb-2" %>
+        <%= f.text_field :title,
+                         placeholder: "例：レンタカー代",
+                         class: "w-full rounded-lg border border-gray-300 p-3" %>
+      </div>
+
+      <div class="mb-5">
+        <%= f.label :amount, "金額（円）", class: "block font-medium mb-2" %>
+        <%= f.number_field :amount,
+                           min: 1,
+                           inputmode: "numeric",
+                           class: "w-full rounded-lg border border-gray-300 p-3" %>
+      </div>
+
+      <div class="mb-5">
+        <%= f.label :payer_trip_member_id, "支払った人",
+                    class: "block font-medium mb-2" %>
+        <%= f.collection_select :payer_trip_member_id,
+                                @trip_members,
+                                :id,
+                                :nickname,
+                                { prompt: "選択してください" },
+                                { class: "w-full rounded-lg border border-gray-300 p-3" } %>
+      </div>
+
+      <div class="mb-5">
+        <p class="font-medium mb-2">運転手（割り勘から除外）</p>
+
+        <p class="text-sm text-gray-500 mb-3">
+          この支出の割り勘対象から除外する人にチェックしてください。
+        </p>
+
+        <div class="space-y-3">
+          <%= f.collection_check_boxes :driver_ids,
+                                       @trip_members,
+                                       :id,
+                                       :nickname do |b| %>
+            <label class="flex items-center gap-3 rounded-lg border border-gray-200 p-3">
+              <%= b.check_box(class: "h-5 w-5") %>
+              <span><%= b.text %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <%= f.label :memo, "メモ（任意）",
+                    class: "block font-medium mb-2" %>
+        <%= f.text_area :memo,
+                        rows: 3,
+                        class: "w-full rounded-lg border border-gray-300 p-3" %>
+      </div>
+
+      <%= f.submit "支出を登録",
+                   class: "w-full rounded-lg bg-blue-600 px-6 py-3 text-white font-bold" %>
+    <% end %>
+  </div>
+</div>

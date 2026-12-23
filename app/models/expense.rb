@@ -4,7 +4,13 @@ class Expense < ApplicationRecord
   belongs_to :payer_trip_member,
              class_name: "TripMember"
 
-  has_many :expense_drivers, dependent: :destroy
+  has_many :expense_drivers,
+           dependent: :destroy,
+           inverse_of: :expense
+
+  has_many :drivers,
+         through: :expense_drivers,
+         source: :trip_member
 
   validates :title, presence: true
   validates :amount,
@@ -25,9 +31,8 @@ class Expense < ApplicationRecord
   def drivers_must_belong_to_same_trip
     return if trip.blank?
 
-    expense_drivers.each do |expense_driver|
-      next if expense_driver.trip_member.blank?
-      next if expense_driver.trip_member.trip_id == trip_id
+    drivers.each do |driver|
+      next if driver.trip_id == trip_id
 
       errors.add(:base, "運転手は同じ旅行の参加者を選択してください")
     end

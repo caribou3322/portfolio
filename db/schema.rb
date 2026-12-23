@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_13_145355) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_23_023938) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -44,7 +44,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_13_145355) do
     t.bigint "trip_id", null: false
     t.bigint "payer_trip_member_id", null: false
     t.string "title", null: false
-    t.text "mamo"
+    t.text "memo"
     t.integer "amount", null: false
     t.boolean "exclude_drivers", default: false, null: false
     t.datetime "created_at", null: false
