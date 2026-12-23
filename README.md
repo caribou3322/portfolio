@@ -1,24 +1,56 @@
-# README
+# trip split（旅費割り勘アプリ）
+金額を入力すると自動計算するアプリです。
+個々の支出を個人単位で除外できる機能もあります。
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## URL
+http://localhost:3000/users/sign_in
+トップページの「ゲストログイン」から、登録せずにすぐ試せます。
 
-Things you may want to cover:
+## 画面
+<img width="1470" height="832" alt="スクリーンショット 2026-12-23 21 12 26" src="https://github.com/user-attachments/assets/b480a6cf-811d-4082-bf94-ffb96de2afba" />
 
-* Ruby version
+## 作った理由
+友人などと旅行に行った際に自分達で生産するのが面倒だと感じたことと、
+運転手の人は高速代やガソリン代などを「自分は運転してるから免除して」とは言いにくいので、
+ドライバー除外機能が元々ついてたらいいなと思い作りました。
 
-* System dependencies
+## 使い方
+1. 新規登録する(オーナーだけで可、招待される側は登録無しで参加可能)
+2. 旅行を作成する
+3. メンバーを招待する
+4. 支出を登録する
 
-* Configuration
+## 機能一覧
+-ユーザー認証
+-旅行管理
+-ゲスト参加
+-支出管理
+-割り勘対象設定
+-精算機能
+-操作履歴
+-日本語対応
 
-* Database creation
+## 使用技術
+-Ruby 3.3.5
+-Ruby on Rails 7.2.3
+-PostgreSQL
+-Tailwind CSS 4
+-Devise
+-RSpec
+-Git / GitHub
 
-* Database initialization
+## ER図
+<img width="1724" height="4108" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/4af41bff-7265-48b5-a96f-582330c2884e" />
 
-* How to run the test suite
+## 工夫したところ
+- 利用者の負担を減らすことを考え、登録が必要なのはオーナーだけにしてほかは招待URLからゲストとして
+  簡単に参加できるようにしました。
+- ゲストにはDeviseのようなアカウント認証を行わないため、
+  Cookieとトークンを利用した識別方法にしました。
+- 旅行中全員が全ての食事やアクティビティに参加するとは限らないため、
+  支出ごとに割り勘から除外できるようにしました。
+- 支出に万が一何かしらの問題が発生しても誰が登録・変更したかわかるように、
+  アクティビティログを実装しています。
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## 今後やりたいこと
+- 手入力ではなく写真や画像から支出を追加する機能の追加
