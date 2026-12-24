@@ -80,6 +80,4 @@ test:
 #
 production:
   <<: *default
-  database: trip_split_production
-  username: trip_split
-  password: <%= ENV["TRIP_SPLIT_DATABASE_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>
